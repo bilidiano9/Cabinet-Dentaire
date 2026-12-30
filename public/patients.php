@@ -1,23 +1,14 @@
 <?php
 require __DIR__ . '/../includes/config.php';
+require __DIR__ . '/../includes/db.php';
 
-// Fake data until MySQL is ready. Each patient is an associative array
-// (like a C struct, but you access fields by name: $p['name']).
-// Dates use year-month-day, the same format MySQL uses.
-$patients = [
-    ['name' => 'Amine Example',   'phone' => '0550 00 00 01', 'last_checkup' => '2026-11-12'],
-    ['name' => 'Sara Example',    'phone' => '0550 00 00 02', 'last_checkup' => '2026-03-05'],
-    ['name' => 'Yacine Example',  'phone' => '0550 00 00 03', 'last_checkup' => '2026-08-21'],
-    // TODO 8: add two more patients, one of them not seen for over six months
-    ['name' => 'Ammar Example', 'phone' => '0550000004', 'last_checkup' => '2026-05-30'],
-    ['name' => 'youcef Example', 'phone' => '0550000005', 'last_checkup' => '2026-08-14'],
-];
+$patients = $pdo->query('SELECT * FROM patients ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
 
 require __DIR__ . '/../includes/header.php';
 ?>
         <h1>Patients</h1>
         <p><?php echo count($patients); ?> patients</p>
-        
+
 <label for="search">Search by name</label>
 <input type="search" id="search">
 
