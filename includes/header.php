@@ -15,7 +15,7 @@
             <a href="index.php">Home</a>
             <a href="#">Agenda</a>
             <a href="patients.php">Patients</a>
-            <a href="#">Recalls</a>
+            <a href="recalls.php">Recalls</a>
         </nav>
     </header>
 
