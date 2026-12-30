@@ -1,3 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");
+
+
+
+
+.hero { background: linear-gradient(135deg, var(--mint), #fff); }
+
+.cta {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+main > h2 { margin-block: 2rem 0; }
+
 /* Mobile first: the base rules are for phones, media queries adapt to bigger screens */
 :root {
     --ink: #12343b;
@@ -136,4 +155,72 @@ main {
     header, .no-print { display: none; }
     body { background: #fff; }
     #invoice input { border: 0; }
+}
+
+
+input, select {
+    max-width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    border: 1px solid #9bb8bd;
+    border-radius: 8px;
+}
+
+button:not(.tooth), .cards article a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:not(.tooth):hover, .cards article a:hover { background: var(--ink); }
+
+button[value="declined"], button.remove { background: #a33a3a; }
+
+input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+}
+
+.cards article p { margin-block-end: 0.4rem; }
+
+
+
+/* New theme, matching the home page */
+:root {
+    --ink: #2b1b4d;
+    --primary: #5b3f99;
+    --mint: #ece6fa;
+    --bg: #fffdf7;
+    --accent: #ff7a70;
+}
+
+body { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+
+main h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; }
+
+nav a { border-radius: 999px; }
+
+input, select { border-color: #b7a9d9; }
+
+button:not(.tooth), .cards article a { border-radius: 999px; }
+
+.cards article {
+    border-block-start: 0;
+    border: 2px solid var(--ink);
+    border-radius: 1.5rem 1.5rem 3rem 3rem;
+    box-shadow: none;
+}
+
+.badge { color: var(--ink); }
+
+.tooth { border-radius: 40% 40% 50% 50%; }
+
+@media print {
+    body { font-family: "Segoe UI", Arial, sans-serif; }
 }

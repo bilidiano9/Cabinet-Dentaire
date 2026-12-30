@@ -1,0 +1,74 @@
+/* Home page only. Change these colours to make it yours. */
+.home {
+    --night: #2b1b4d;
+    --coral: #ff7a70;
+    --enamel: #fffdf7;
+    --lime: #c8f169;
+    font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+}
+
+.stage {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+    background: var(--night);
+    color: var(--enamel);
+    border-radius: 2rem 2rem 8rem 8rem / 2rem 2rem 4rem 4rem;
+}
+
+.stage h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; margin-block: 0 1.5rem; font-weight: 800; }
+
+.book {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: var(--lime);
+    color: var(--night);
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* The smile: a coral gum arch with teeth placed on it */
+.smile {
+    position: relative;
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    aspect-ratio: 4 / 3;
+    direction: ltr;
+}
+
+.smile button.key {
+    position: absolute;
+    width: 11%;
+    height: 17%;
+    padding: 0;
+    translate: -50% -50%;
+    background: var(--enamel);
+    border: 3px solid var(--coral);
+    border-radius: 40% 40% 50% 50%;
+    transition: scale 0.15s;
+}
+
+.smile button.canine { border-radius: 40% 40% 80% 80%; }
+.smile button.incisor { border-radius: 30% 30% 40% 40%; }
+.smile button.key:hover, .smile button.key.on { scale: 1.2; background: var(--lime); }
+
+#tip { position: absolute; inset: 48% 20% auto; margin: 0; text-align: center; }
+
+.care, .visit { margin-block-start: 3rem; }
+.care h2, .visit h2 { font-size: 2rem; margin-block-end: 0.5rem; }
+
+.care dl { display: grid; margin: 0; }
+.care dt { font-size: 1.6rem; font-weight: 800; border-block-start: 2px solid var(--night); padding-block-start: 0.75rem; }
+.care dd { margin: 0 0 1rem; }
+
+.visit ul { list-style: none; padding: 0; max-width: 28rem; }
+.visit li { display: flex; justify-content: space-between; padding: 0.4rem 0.9rem; border-radius: 999px; }
+.visit li.now { background: var(--coral); color: var(--night); font-weight: 800; }
+
+@media (min-width: 48rem) {
+    .stage { grid-template-columns: 1fr 1fr; align-items: center; padding: 3.5rem; }
+    .care dl { grid-template-columns: 14rem 1fr; }
+    .care dd { border-block-start: 2px solid var(--night); padding-block-start: 1.1rem; margin: 0; }
+}
