@@ -20,3 +20,30 @@ document.querySelectorAll('.tooth').forEach(button => {
         document.getElementById('selected').textContent = button.dataset.tooth;
     });
 });
+
+const invoice = document.getElementById('invoice');
+
+if (invoice) {
+    const body = invoice.querySelector('tbody');
+    const emptyRow = body.rows[0].cloneNode(true);   // copy of a blank line
+
+    function updateTotal() {
+        let total = 0;
+        for (const row of body.rows) {
+            total += row.querySelector('.qty').value * row.querySelector('.price').value;
+        }
+        document.getElementById('total').textContent = total;
+    }
+
+    document.getElementById('add-line').addEventListener('click', () => {
+        body.appendChild(emptyRow.cloneNode(true));
+    });
+
+    invoice.addEventListener('input', updateTotal);
+    invoice.addEventListener('click', event => {
+        if (event.target.classList.contains('remove')) {
+            event.target.closest('tr').remove();
+            updateTotal();
+        }
+    });
+}

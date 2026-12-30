@@ -122,3 +122,18 @@ main {
 .tooth.filled { background: var(--mint); }
 .tooth.missing { opacity: 0.3; }
 .tooth.active { outline: 3px solid var(--ink); }
+
+
+
+
+
+
+#invoice { width: 100%; border-collapse: collapse; }
+#invoice th, #invoice td { text-align: start; padding: 0.25rem; border-block-end: 1px solid var(--mint); }
+#invoice input { width: 100%; }
+
+@media print {
+    header, .no-print { display: none; }
+    body { background: #fff; }
+    #invoice input { border: 0; }
+}

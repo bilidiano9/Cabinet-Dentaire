@@ -20,6 +20,7 @@ require __DIR__ . '/../includes/header.php';
                 <article>
                     <p><a href="chart.php?id=<?php echo (int) $p['id']; ?>">Tooth chart</a></p>
                     <p><a href="edit_patient.php?id=<?php echo (int) $p['id']; ?>">Edit follow-up</a></p>
+                    <p><a href="invoice.php?id=<?php echo (int) $p['id']; ?>">Invoice</a></p>
                     <h2><?php echo htmlspecialchars($p['name']); ?></h2>
 
                     <!-- TODO 9: print the phone number inside a <p>, escaped -->
