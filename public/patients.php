@@ -9,6 +9,8 @@ require __DIR__ . '/../includes/header.php';
         <h1>Patients</h1>
         <p><?php echo count($patients); ?> patients</p>
 
+        <p><a href="add_patient.php">Add a patient</a></p>
+
 <label for="search">Search by name</label>
 <input type="search" id="search">
 
@@ -21,8 +23,8 @@ require __DIR__ . '/../includes/header.php';
                     <p>phone number:<?php echo htmlspecialchars($p['phone']); ?></p>    
 
                     <p>Last check-up:
-                        <?php echo date('d/m/Y', strtotime($p['last_checkup'])); ?>
-                    </p>
+    <?php echo $p['last_checkup'] ? date('d/m/Y', strtotime($p['last_checkup'])) : 'none yet'; ?>
+</p>
 
                     <?php
                     // TODO 10: if last_checkup is older than six months,
@@ -32,7 +34,7 @@ require __DIR__ . '/../includes/header.php';
                     $six_months_ago = strtotime('-6 months');
                     $last_checkup_timestamp = strtotime($p['last_checkup']);
                     
-                    if ($last_checkup_timestamp < $six_months_ago) {
+                    if ($p['last_checkup'] && $last_checkup_timestamp < $six_months_ago) {
                         echo '<p class="badge">Recall due</p>';
                     }
                     ?>
