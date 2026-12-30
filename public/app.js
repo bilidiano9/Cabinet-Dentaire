@@ -47,3 +47,11 @@ if (invoice) {
         }
     });
 }
+
+if (prescription) {
+    const body = invoice.querySelector('tbody');
+    const emptyRow = body.rows[0].cloneNode(true);   // copy of a blank line
+
+    const output = document.getElementById('total');
+if (output) { output.textContent = total; }
+}
