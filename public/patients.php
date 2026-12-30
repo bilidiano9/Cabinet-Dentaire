@@ -17,6 +17,9 @@ require __DIR__ . '/../includes/header.php';
 ?>
         <h1>Patients</h1>
         <p><?php echo count($patients); ?> patients</p>
+        
+<label for="search">Search by name</label>
+<input type="search" id="search">
 
         <section class="cards">
             <?php foreach ($patients as $p): ?>
