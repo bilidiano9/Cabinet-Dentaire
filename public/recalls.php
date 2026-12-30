@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/config.php';
+require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/db.php';
 
 // Patients whose last check-up is more than six months old, oldest first

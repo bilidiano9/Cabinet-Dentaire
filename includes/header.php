@@ -12,6 +12,11 @@
              escaped with htmlspecialchars -->
              <strong><?php echo htmlspecialchars($clinicName); ?></strong>
         <nav>
+            <?php if (!empty($_SESSION['user_id'])): ?>
+    <a href="logout.php">Log out</a>
+<?php else: ?>
+    <a href="login.php">Staff login</a>
+<?php endif; ?>
             <a href="index.php">Home</a>
             <a href="#">Agenda</a>
             <a href="patients.php">Patients</a>

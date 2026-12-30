@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/config.php';
+require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/db.php';
 
 $patients = $pdo->query('SELECT * FROM patients ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
