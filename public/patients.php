@@ -18,6 +18,7 @@ require __DIR__ . '/../includes/header.php';
         <section class="cards">
             <?php foreach ($patients as $p): ?>
                 <article>
+                    <p><a href="chart.php?id=<?php echo (int) $p['id']; ?>">Tooth chart</a></p>
                     <h2><?php echo htmlspecialchars($p['name']); ?></h2>
 
                     <!-- TODO 9: print the phone number inside a <p>, escaped -->

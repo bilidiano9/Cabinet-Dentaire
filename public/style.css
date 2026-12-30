@@ -114,3 +114,11 @@ main {
     font-weight: 600;
 }
 .cards .badge { margin-block-start: 0.5rem; }
+
+.chart { overflow-x: auto; padding-block: 0.5rem; }
+.jaw { display: flex; gap: 4px; margin-block-end: 0.5rem; width: max-content; }
+.tooth { width: 2.5rem; height: 3rem; border: 2px solid var(--primary); border-radius: 8px; background: #fff; cursor: pointer; }
+.tooth.cavity { background: var(--accent); }
+.tooth.filled { background: var(--mint); }
+.tooth.missing { opacity: 0.3; }
+.tooth.active { outline: 3px solid var(--ink); }

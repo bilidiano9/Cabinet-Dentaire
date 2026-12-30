@@ -11,3 +11,12 @@ if (search) {                                                   // only on pages
         });
     });
 }
+
+document.querySelectorAll('.tooth').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.tooth').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById('tooth').value = button.dataset.tooth;
+        document.getElementById('selected').textContent = button.dataset.tooth;
+    });
+});
