@@ -19,6 +19,7 @@ require __DIR__ . '/../includes/header.php';
             <?php foreach ($patients as $p): ?>
                 <article>
                     <p><a href="chart.php?id=<?php echo (int) $p['id']; ?>">Tooth chart</a></p>
+                    <p><a href="edit_patient.php?id=<?php echo (int) $p['id']; ?>">Edit follow-up</a></p>
                     <h2><?php echo htmlspecialchars($p['name']); ?></h2>
 
                     <!-- TODO 9: print the phone number inside a <p>, escaped -->
@@ -26,6 +27,15 @@ require __DIR__ . '/../includes/header.php';
 
                     <p>Last check-up:
     <?php echo $p['last_checkup'] ? date('d/m/Y', strtotime($p['last_checkup'])) : 'none yet'; ?>
+    
+    <?php if ($p['treatment_done']): ?>
+    <p>Treatment finished</p>
+<?php elseif ($p['next_visit'] && $p['next_visit'] >= date('Y-m-d')): ?>
+    <p>Next visit: <?php echo date('d/m/Y', strtotime($p['next_visit'])); ?></p>
+<?php else: ?>
+    <p>No visit scheduled</p>
+<?php endif; ?>
+
 </p>
 
                     <?php

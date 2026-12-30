@@ -18,7 +18,8 @@
     <a href="login.php">Staff login</a>
 <?php endif; ?>
             <a href="index.php">Home</a>
-            <a href="#">Agenda</a>
+            <a href="appointments.php">Agenda</a>
+            <a href="appointment.php">Book</a>
             <a href="patients.php">Patients</a>
             <a href="recalls.php">Recalls</a>
         </nav>
