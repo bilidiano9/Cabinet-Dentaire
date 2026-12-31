@@ -45,4 +45,6 @@ return [
     'price' => 'Price (DA)', 'total' => 'Total', 'remove' => 'Remove', 'add_line' => 'Add line', 'print_btn' => 'Print',
     'filling_item' => 'Filling', 'cavity_item' => 'Cavity treatment', 'extraction_item' => 'Extraction', 'tooth_word' => 'tooth',
         'extracted' => 'Extracted',   
+            'err_next_past' => 'The next visit cannot be in the past.', 'medicine' => 'Medicine',
+    'dose' => 'Dose', 'duration' => 'Duration', 'signature' => 'Dentist’s signature',
 ];

@@ -45,4 +45,6 @@ return [
     'price' => 'السعر (دج)', 'total' => 'المجموع', 'remove' => 'حذف', 'add_line' => 'إضافة سطر', 'print_btn' => 'طباعة',
     'filling_item' => 'حشو', 'cavity_item' => 'علاج التسوس', 'extraction_item' => 'خلع', 'tooth_word' => 'سن',
         'extracted' => 'مخلوعة',      
+            'err_next_past' => 'لا يمكن أن تكون الزيارة القادمة في الماضي.', 'medicine' => 'الدواء',
+    'dose' => 'الجرعة', 'duration' => 'المدة', 'signature' => 'توقيع طبيب الأسنان',
 ];

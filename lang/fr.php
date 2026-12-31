@@ -45,4 +45,6 @@ return [
     'price' => 'Prix (DA)', 'total' => 'Total', 'remove' => 'Retirer', 'add_line' => 'Ajouter une ligne', 'print_btn' => 'Imprimer',
     'filling_item' => 'Plombage', 'cavity_item' => 'Traitement de carie', 'extraction_item' => 'Extraction', 'tooth_word' => 'dent',
         'extracted' => 'Extraite',   
+            'err_next_past' => 'La prochaine visite ne peut pas être dans le passé.', 'medicine' => 'Médicament',
+    'dose' => 'Posologie', 'duration' => 'Durée', 'signature' => 'Signature du dentiste',
 ];
