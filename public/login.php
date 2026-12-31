@@ -10,17 +10,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($_POST['password'] ?? '', $user['password_hash'])) {
-        session_regenerate_id(true);          // new session ID after login
-        $_SESSION['user_id'] = $user['id'];
-        header('Location: patients.php');
-        exit;
-    }
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $user['id'];
+    $_SESSION['role'] = $user['role'];
+    header('Location: ' . ($user['role'] === 'supplier' ? 'supplier.php' : 'patients.php'));
+    exit;
+}
     $error = 'Wrong username or password.';
 }
 
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Staff login</h1>
+<h1>Login</h1>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
     <p><label>Username <input name="username" required></label></p>

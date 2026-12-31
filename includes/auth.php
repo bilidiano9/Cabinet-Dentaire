@@ -1,6 +1,6 @@
 <?php
-// Not logged in? Go to the login page.
-if (empty($_SESSION['user_id'])) {
+// Staff pages only
+if (($_SESSION['role'] ?? '') !== 'staff') {
     header('Location: login.php');
     exit;
 }

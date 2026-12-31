@@ -22,6 +22,10 @@
             <a href="appointment.php">Book</a>
             <a href="patients.php">Patients</a>
             <a href="recalls.php">Recalls</a>
+
+            <?php if (($_SESSION['role'] ?? '') === 'staff'): ?>
+    <a href="orders.php">Orders</a>
+<?php endif; ?>
         </nav>
     </header>
 
