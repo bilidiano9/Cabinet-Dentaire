@@ -30,4 +30,7 @@ return [
             'confirm' => 'Confirm', 'decline' => 'Decline',
     'status_pending' => 'pending', 'status_confirmed' => 'confirmed', 'status_declined' => 'declined',
     'supply_orders' => 'Supply orders', 'item' => 'Item', 'quantity' => 'Quantity', 'order_btn' => 'Order',
+        'selected_tooth' => 'Selected tooth', 'click_tooth' => 'none (click one)', 'save' => 'Save',
+    'healthy' => 'Healthy', 'cavity' => 'Cavity', 'filled' => 'Filled', 'missing' => 'Missing',
+    'not_found' => 'Patient not found.',
 ];

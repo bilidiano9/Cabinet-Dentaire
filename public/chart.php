@@ -7,7 +7,7 @@ $id = (int) ($_GET['id'] ?? 0);
 $stmt = $pdo->prepare('SELECT name, birth_date FROM patients WHERE id = ?');
 $stmt->execute([$id]);
 $patient = $stmt->fetch(PDO::FETCH_ASSOC);
-if (!$patient) { exit('Patient not found.'); }
+if (!$patient) { exit($t['not_found']); }
 $name = $patient['name'];
 
 $age = $patient['birth_date'] ? (new DateTime($patient['birth_date']))->diff(new DateTime())->y : null;
@@ -44,27 +44,27 @@ $saved = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);   // [tooth => status]
 
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Tooth chart: <?php echo htmlspecialchars($name); ?></h1>
+<h1><?php echo $t['tooth_chart']; ?>: <?php echo htmlspecialchars($name); ?></h1>
 
 <div class="chart" dir="ltr">
     <?php foreach ($rows as $row): ?>
         <div class="jaw">
             <?php foreach ($row as $n): $s = $saved[$n] ?? 'healthy'; ?>
                 <button type="button" class="tooth <?php echo htmlspecialchars($s); ?>"
-                        data-tooth="<?php echo $n; ?>" title="<?php echo htmlspecialchars($s); ?>"><?php echo $n; ?></button>
+                        data-tooth="<?php echo $n; ?>" title="<?php echo htmlspecialchars($t[$s] ?? $s); ?>"><?php echo $n; ?></button>
             <?php endforeach; ?>
         </div>
     <?php endforeach; ?>
 </div>
 
 <form method="post">
-    <p>Selected tooth: <strong id="selected">none (click one)</strong></p>
+    <p><?php echo $t['selected_tooth']; ?>: <strong id="selected"><?php echo $t['click_tooth']; ?></strong></p>
     <input type="hidden" name="tooth" id="tooth">
     <select name="status">
         <?php foreach ($statuses as $s): ?>
-            <option><?php echo $s; ?></option>
+            <option value="<?php echo $s; ?>"><?php echo $t[$s]; ?></option>
         <?php endforeach; ?>
     </select>
-    <button type="submit">Save</button>
+    <button type="submit"><?php echo $t['save']; ?></button>
 </form>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

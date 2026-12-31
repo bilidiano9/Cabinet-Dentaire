@@ -30,4 +30,7 @@ return [
             'confirm' => 'تأكيد', 'decline' => 'رفض',
     'status_pending' => 'قيد الانتظار', 'status_confirmed' => 'مؤكد', 'status_declined' => 'مرفوض',
     'supply_orders' => 'طلبات المستلزمات', 'item' => 'المادة', 'quantity' => 'الكمية', 'order_btn' => 'اطلب',
+        'selected_tooth' => 'السن المحددة', 'click_tooth' => 'لا شيء (اضغط على سن)', 'save' => 'حفظ',
+    'healthy' => 'سليمة', 'cavity' => 'مسوسة', 'filled' => 'محشوة', 'missing' => 'مفقودة',
+    'not_found' => 'المريض غير موجود.',
 ];

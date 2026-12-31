@@ -30,4 +30,7 @@ return [
             'confirm' => 'Confirmer', 'decline' => 'Refuser',
     'status_pending' => 'en attente', 'status_confirmed' => 'confirmé', 'status_declined' => 'refusé',
     'supply_orders' => 'Commandes de fournitures', 'item' => 'Article', 'quantity' => 'Quantité', 'order_btn' => 'Commander',
+        'selected_tooth' => 'Dent sélectionnée', 'click_tooth' => 'aucune (cliquez sur une dent)', 'save' => 'Enregistrer',
+    'healthy' => 'Saine', 'cavity' => 'Cariée', 'filled' => 'Plombée', 'missing' => 'Absente',
+    'not_found' => 'Patient introuvable.',
 ];
