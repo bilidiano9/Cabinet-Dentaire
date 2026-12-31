@@ -39,4 +39,6 @@ return [
     'err_match' => 'The passwords do not match.', 'err_taken' => 'This username is already used.',
         'whatsapp' => 'Send WhatsApp reminder',
     'wa_message' => 'Hello %s, this is %s. It has been more than 6 months since your last check-up. Would you like to book a visit?',
+        'dashboard' => 'Dashboard', 'today_appointments' => 'Today’s appointments',
+    'pending_requests' => 'Pending requests', 'no_appointments' => 'No appointments today.',
 ];

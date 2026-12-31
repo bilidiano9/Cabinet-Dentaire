@@ -39,4 +39,6 @@ return [
     'err_match' => 'Les mots de passe ne correspondent pas.', 'err_taken' => 'Ce nom d’utilisateur est déjà pris.',
         'whatsapp' => 'Rappel par WhatsApp',
     'wa_message' => 'Bonjour %s, ici %s. Votre dernier contrôle date de plus de 6 mois. Voulez-vous prendre rendez-vous ?',
+        'dashboard' => 'Tableau de bord', 'today_appointments' => 'Rendez-vous du jour',
+    'pending_requests' => 'Demandes en attente', 'no_appointments' => 'Aucun rendez-vous aujourd’hui.',
 ];

@@ -14,6 +14,7 @@
             <a href="appointment.php"><?php echo $t['book']; ?></a>
 
             <?php if (($_SESSION['role'] ?? '') === 'staff'): ?>
+                                <a href="dashboard.php"><?php echo $t['dashboard']; ?></a>
                 <a href="appointments.php"><?php echo $t['agenda']; ?></a>
                 <a href="patients.php"><?php echo $t['patients']; ?></a>
                 <a href="recalls.php"><?php echo $t['recalls']; ?></a>
