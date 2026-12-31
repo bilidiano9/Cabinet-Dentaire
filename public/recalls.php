@@ -26,6 +26,16 @@ require __DIR__ . '/../includes/header.php';
                 </a>
             </p>
             <p><?php echo $t['last_checkup']; ?>: <?php echo date('d/m/Y', strtotime($p['last_checkup'])); ?></p>
+                        <?php
+            // WhatsApp needs the international format: 0550... becomes 213550...
+            $intl = '213' . substr(str_replace(' ', '', $p['phone']), 1);
+            $message = sprintf($t['wa_message'], $p['name'], $clinicName);
+            $link = 'https://wa.me/' . $intl . '?text=' . rawurlencode($message);
+            ?>
+            <p><a href="<?php echo htmlspecialchars($link); ?>" target="_blank" rel="noopener"><?php echo $t['whatsapp']; ?></a></p>
+
+
+
         </article>
     <?php endforeach; ?>
 </section>

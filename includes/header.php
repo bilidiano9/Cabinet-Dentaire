@@ -10,14 +10,15 @@
     <header>
         <strong><?php echo htmlspecialchars($clinicName); ?></strong>
         <nav>
-            <a href="index.php"><?php echo $t['home']; ?></a>
-            <a href="appointments.php"><?php echo $t['agenda']; ?></a>
-            <a href="patients.php"><?php echo $t['patients']; ?></a>
-            <a href="recalls.php"><?php echo $t['recalls']; ?></a>
+                        <a href="index.php"><?php echo $t['home']; ?></a>
             <a href="appointment.php"><?php echo $t['book']; ?></a>
 
             <?php if (($_SESSION['role'] ?? '') === 'staff'): ?>
+                <a href="appointments.php"><?php echo $t['agenda']; ?></a>
+                <a href="patients.php"><?php echo $t['patients']; ?></a>
+                <a href="recalls.php"><?php echo $t['recalls']; ?></a>
                 <a href="orders.php"><?php echo $t['orders']; ?></a>
+                <a href="add_account.php"><?php echo $t['add_account']; ?></a>
             <?php endif; ?>
 
             <?php if (!empty($_SESSION['user_id'])): ?>

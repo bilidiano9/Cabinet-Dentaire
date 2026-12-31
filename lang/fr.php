@@ -33,4 +33,10 @@ return [
         'selected_tooth' => 'Dent sélectionnée', 'click_tooth' => 'aucune (cliquez sur une dent)', 'save' => 'Enregistrer',
     'healthy' => 'Saine', 'cavity' => 'Cariée', 'filled' => 'Plombée', 'missing' => 'Absente',
     'not_found' => 'Patient introuvable.',
+        'add_account' => 'Ajouter un compte', 'confirm_password' => 'Confirmer le mot de passe', 'account_created' => 'Compte créé.',
+    'err_username' => 'Nom d’utilisateur : 3 à 30 lettres, chiffres, points ou tirets bas.',
+    'err_password' => 'Le mot de passe doit contenir au moins 8 caractères.',
+    'err_match' => 'Les mots de passe ne correspondent pas.', 'err_taken' => 'Ce nom d’utilisateur est déjà pris.',
+        'whatsapp' => 'Rappel par WhatsApp',
+    'wa_message' => 'Bonjour %s, ici %s. Votre dernier contrôle date de plus de 6 mois. Voulez-vous prendre rendez-vous ?',
 ];

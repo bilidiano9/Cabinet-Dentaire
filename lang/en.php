@@ -33,4 +33,10 @@ return [
         'selected_tooth' => 'Selected tooth', 'click_tooth' => 'none (click one)', 'save' => 'Save',
     'healthy' => 'Healthy', 'cavity' => 'Cavity', 'filled' => 'Filled', 'missing' => 'Missing',
     'not_found' => 'Patient not found.',
+        'add_account' => 'Add account', 'confirm_password' => 'Confirm password', 'account_created' => 'Account created.',
+    'err_username' => 'Username: 3 to 30 letters, numbers, dots or underscores.',
+    'err_password' => 'The password needs at least 8 characters.',
+    'err_match' => 'The passwords do not match.', 'err_taken' => 'This username is already used.',
+        'whatsapp' => 'Send WhatsApp reminder',
+    'wa_message' => 'Hello %s, this is %s. It has been more than 6 months since your last check-up. Would you like to book a visit?',
 ];
