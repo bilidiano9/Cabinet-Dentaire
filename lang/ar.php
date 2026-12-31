@@ -47,4 +47,10 @@ return [
         'extracted' => 'مخلوعة',      
             'err_next_past' => 'لا يمكن أن تكون الزيارة القادمة في الماضي.', 'medicine' => 'الدواء',
     'dose' => 'الجرعة', 'duration' => 'المدة', 'signature' => 'توقيع طبيب الأسنان',
+
+        'change_password' => 'تغيير كلمة المرور', 'current_password' => 'كلمة المرور الحالية',
+    'new_password' => 'كلمة المرور الجديدة', 'password_changed' => 'تم تغيير كلمة المرور.',
+    'err_current' => 'كلمة المرور الحالية غير صحيحة.',
+
+        'role' => 'الدور', 'role_staff' => 'موظف', 'role_supplier' => 'مورّد',                 
 ];

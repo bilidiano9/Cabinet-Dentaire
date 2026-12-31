@@ -5,11 +5,13 @@ require __DIR__ . '/../includes/db.php';
 
 $error = '';
 $username = '';
+$role = 'staff';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm'] ?? '';
+    $role = ($_POST['role'] ?? '') === 'supplier' ? 'supplier' : 'staff';
 
     $stmt = $pdo->prepare('SELECT id FROM users WHERE username = ?');
     $stmt->execute([$username]);
@@ -23,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($stmt->fetchColumn() !== false) {
         $error = $t['err_taken'];
     } else {
-        $pdo->prepare("INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'staff')")
-            ->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
+        $pdo->prepare("INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)")
+            ->execute([$username, password_hash($password, PASSWORD_DEFAULT), $role]);
         header('Location: add_account.php?created=1');
         exit;
     }
@@ -41,6 +43,12 @@ require __DIR__ . '/../includes/header.php';
     <p><label><?php echo $t['username']; ?> <input name="username" maxlength="30" required value="<?php echo htmlspecialchars($username); ?>"></label></p>
     <p><label><?php echo $t['password']; ?> <input type="password" name="password" minlength="8" required></label></p>
     <p><label><?php echo $t['confirm_password']; ?> <input type="password" name="confirm" minlength="8" required></label></p>
+        <p><label><?php echo $t['role']; ?>
+        <select name="role">
+            <option value="staff"><?php echo $t['role_staff']; ?></option>
+            <option value="supplier"><?php echo $t['role_supplier']; ?></option>
+        </select>
+    </label></p>
     <button type="submit"><?php echo $t['add_account']; ?></button>
 </form>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

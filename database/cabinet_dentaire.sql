@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 01, 2027 at 12:22 AM
+-- Generation Time: Jan 01, 2027 at 12:58 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.6.1
 
@@ -71,7 +71,9 @@ CREATE TABLE `orders` (
 --
 
 INSERT INTO `orders` (`id`, `supplier_id`, `item`, `quantity`, `status`) VALUES
-(1, 2, 'hadik el 3afsa te3 snan', 5, 'delivered');
+(1, 2, 'hadik el 3afsa te3 snan', 5, 'delivered'),
+(2, 2, 'filling paste', 1, 'pending'),
+(3, 6, 'papiers', 40, 'delivered');
 
 -- --------------------------------------------------------
 
@@ -94,8 +96,8 @@ CREATE TABLE `patients` (
 --
 
 INSERT INTO `patients` (`id`, `name`, `phone`, `last_checkup`, `next_visit`, `treatment_done`, `birth_date`) VALUES
-(18, 'aouchar abdelhakim', '0500000001', '2026-12-09', '2027-01-07', 0, '2001-06-30'),
-(19, 'kassab mehdi skander', '0500000002', '2026-12-12', '2027-01-08', 0, '2020-12-05'),
+(18, 'aouchar abdelhakim', '0500000001', '2026-12-09', '2027-01-07', 0, '2001-06-09'),
+(19, 'kassab mehdi skander', '0500000002', '2026-12-12', NULL, 0, '2005-12-05'),
 (20, 'brahim rabah abdelmalek', '0500000003', NULL, NULL, 0, '2012-08-21'),
 (21, 'aouchar mustapha', '0500000004', '2026-02-18', NULL, 0, '1993-08-19'),
 (22, 'aouchar ahmed', '0500000004', '2026-12-05', NULL, 0, '1957-01-29'),
@@ -161,7 +163,8 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `username`, `password_hash`, `role`) VALUES
 (1, 'staff', '$2y$12$/VD7ydjOGdoh4EjRd8zm/eVVFqzO1p6UGfrnq3Dhu/D14L75XTKv2', 'staff'),
 (2, 'supplier', '$2y$12$jj/A8pC.iCEG9ZvjOrd90eTxy.9g2sbUkbb4F5RYSsvDVw5dB2spC', 'supplier'),
-(3, 'bilidiano9', '$2y$12$uydPbna0UxZIwVqHshfNJecqHarzLisfRkej2bay8IFHV0IYz0pHK', 'staff');
+(3, 'bilidiano9', '$2y$12$7henjkcXoH8yKK12n.x0OeRjgU4b3DEEXXTdn1XPQVT2ma1Kf/hRK', 'staff'),
+(6, 'yacine02', '$2y$12$0XN/k/C95bA.AXCxwCaM2.SeK3ilCQ3NuKdqIhLe8EeUSgFsfBp0i', 'supplier');
 
 --
 -- Indexes for dumped tables
@@ -213,7 +216,7 @@ ALTER TABLE `appointments`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `patients`
@@ -225,7 +228,7 @@ ALTER TABLE `patients`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Constraints for dumped tables

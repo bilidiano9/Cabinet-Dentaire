@@ -47,4 +47,10 @@ return [
         'extracted' => 'Extracted',   
             'err_next_past' => 'The next visit cannot be in the past.', 'medicine' => 'Medicine',
     'dose' => 'Dose', 'duration' => 'Duration', 'signature' => 'Dentist’s signature',
+
+        'change_password' => 'Change password', 'current_password' => 'Current password',
+    'new_password' => 'New password', 'password_changed' => 'Password changed.',
+    'err_current' => 'The current password is wrong.',
+
+        'role' => 'Role', 'role_staff' => 'Staff', 'role_supplier' => 'Supplier',            
 ];

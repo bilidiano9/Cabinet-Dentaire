@@ -22,7 +22,10 @@
                 <a href="add_account.php"><?php echo $t['add_account']; ?></a>
             <?php endif; ?>
 
+            
+
             <?php if (!empty($_SESSION['user_id'])): ?>
+                <a href="change_password.php"><?php echo $t['change_password']; ?></a>
                 <a href="logout.php"><?php echo $t['logout']; ?></a>
             <?php else: ?>
                 <a href="login.php"><?php echo $t['login']; ?></a>

@@ -47,4 +47,10 @@ return [
         'extracted' => 'Extraite',   
             'err_next_past' => 'La prochaine visite ne peut pas être dans le passé.', 'medicine' => 'Médicament',
     'dose' => 'Posologie', 'duration' => 'Durée', 'signature' => 'Signature du dentiste',
+
+        'change_password' => 'Changer le mot de passe', 'current_password' => 'Mot de passe actuel',
+    'new_password' => 'Nouveau mot de passe', 'password_changed' => 'Mot de passe modifié.',
+    'err_current' => 'Le mot de passe actuel est incorrect.',
+
+        'role' => 'Rôle', 'role_staff' => 'Personnel', 'role_supplier' => 'Fournisseur',     
 ];
