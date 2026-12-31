@@ -41,4 +41,8 @@ return [
     'wa_message' => 'مرحبًا %s، معكم %s. مر أكثر من 6 أشهر على آخر فحص لكم. هل تودون حجز موعد؟',
         'dashboard' => 'لوحة التحكم', 'today_appointments' => 'مواعيد اليوم',
     'pending_requests' => 'الطلبات المعلقة', 'no_appointments' => 'لا توجد مواعيد اليوم.',
+        'patient' => 'المريض', 'date' => 'التاريخ', 'treatment' => 'العلاج', 'qty' => 'الكمية',
+    'price' => 'السعر (دج)', 'total' => 'المجموع', 'remove' => 'حذف', 'add_line' => 'إضافة سطر', 'print_btn' => 'طباعة',
+    'filling_item' => 'حشو', 'cavity_item' => 'علاج التسوس', 'extraction_item' => 'خلع', 'tooth_word' => 'سن',
+        'extracted' => 'مخلوعة',      
 ];

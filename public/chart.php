@@ -25,7 +25,7 @@ if ($type === 'child') {
         [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38],
     ];
 }
-$statuses = ['healthy', 'cavity', 'filled', 'missing'];
+$statuses = ['healthy', 'cavity', 'filled', 'missing', 'extracted'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tooth = (int) ($_POST['tooth'] ?? 0);

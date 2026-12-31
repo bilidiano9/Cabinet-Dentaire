@@ -41,4 +41,8 @@ return [
     'wa_message' => 'Bonjour %s, ici %s. Votre dernier contrôle date de plus de 6 mois. Voulez-vous prendre rendez-vous ?',
         'dashboard' => 'Tableau de bord', 'today_appointments' => 'Rendez-vous du jour',
     'pending_requests' => 'Demandes en attente', 'no_appointments' => 'Aucun rendez-vous aujourd’hui.',
+        'patient' => 'Patient', 'date' => 'Date', 'treatment' => 'Soin', 'qty' => 'Qté',
+    'price' => 'Prix (DA)', 'total' => 'Total', 'remove' => 'Retirer', 'add_line' => 'Ajouter une ligne', 'print_btn' => 'Imprimer',
+    'filling_item' => 'Plombage', 'cavity_item' => 'Traitement de carie', 'extraction_item' => 'Extraction', 'tooth_word' => 'dent',
+        'extracted' => 'Extraite',   
 ];

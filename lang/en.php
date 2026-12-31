@@ -41,4 +41,8 @@ return [
     'wa_message' => 'Hello %s, this is %s. It has been more than 6 months since your last check-up. Would you like to book a visit?',
         'dashboard' => 'Dashboard', 'today_appointments' => 'Today’s appointments',
     'pending_requests' => 'Pending requests', 'no_appointments' => 'No appointments today.',
+        'patient' => 'Patient', 'date' => 'Date', 'treatment' => 'Treatment', 'qty' => 'Qty',
+    'price' => 'Price (DA)', 'total' => 'Total', 'remove' => 'Remove', 'add_line' => 'Add line', 'print_btn' => 'Print',
+    'filling_item' => 'Filling', 'cavity_item' => 'Cavity treatment', 'extraction_item' => 'Extraction', 'tooth_word' => 'tooth',
+        'extracted' => 'Extracted',   
 ];
