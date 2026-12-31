@@ -22,6 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $pdo->prepare('UPDATE patients SET last_checkup = ?, next_visit = ?, treatment_done = ? WHERE id = ?')
             ->execute([$last ?: null, $next ?: null, $done, $id]);
+
+            $birth = $_POST['birth_date'] ?? '';
+            if ($birth <= date('Y-m-d')) {
+              $pdo->prepare('UPDATE patients SET birth_date = ? WHERE id = ?')->execute([$birth ?: null, $id]);
+    }
+
+            
         header('Location: patients.php');
         exit;
     }
@@ -39,6 +46,11 @@ require __DIR__ . '/../includes/header.php';
     <input type="date" name="next_visit" value="<?php echo htmlspecialchars($p['next_visit'] ?? ''); ?>">
 </label></p>
 <p><label><input type="checkbox" name="treatment_done" <?php echo $p['treatment_done'] ? 'checked' : ''; ?>> Treatment finished</label></p>
+
+<p><label>Birth date
+    <input type="date" name="birth_date" max="<?php echo date('Y-m-d'); ?>"
+           value="<?php echo htmlspecialchars($p['birth_date'] ?? ''); ?>">
+</label></p>
 
     <button type="submit">Save</button>
     

@@ -18,13 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $orders = $pdo->query('SELECT * FROM orders ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Supply orders</h1>
+<h1><?php echo $t['supply_orders']; ?></h1>
 <form method="post">
-    <input name="item" placeholder="Item" aria-label="Item" maxlength="100" required>
-    <input type="number" name="quantity" min="1" value="1" aria-label="Quantity" required>
-    <button type="submit">Order</button>
+    <input name="item" placeholder="<?php echo $t['item']; ?>" aria-label="<?php echo $t['item']; ?>" maxlength="100" required>
+    <input type="number" name="quantity" min="1" value="1" aria-label="<?php echo $t['quantity']; ?>" required>
+    <button type="submit"><?php echo $t['order_btn']; ?></button>
 </form>
 <?php foreach ($orders as $o): ?>
-    <p><?php echo htmlspecialchars($o['item'] . ' x ' . $o['quantity'] . ' (' . $o['status'] . ')'); ?></p>
+    <p><?php echo htmlspecialchars($o['item'] . ' x ' . $o['quantity'] . ' (' . ($t['status_' . $o['status']] ?? $o['status']) . ')'); ?></p>
 <?php endforeach; ?>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

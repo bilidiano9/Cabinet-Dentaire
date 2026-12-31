@@ -20,8 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$a['name'], $a['phone']]);
 
             if ($stmt->fetchColumn() === false) {
-                $pdo->prepare('INSERT INTO patients (name, phone) VALUES (?, ?)')
-                    ->execute([$a['name'], $a['phone']]);
+                $pdo->prepare('INSERT INTO patients (name, phone, birth_date) VALUES (?, ?, ?)')
+    ->execute([$a['name'], $a['phone'], $a['birth_date']]);
             }
         }
     }
@@ -32,18 +32,19 @@ $list = $pdo->query("SELECT * FROM appointments WHERE wanted_at >= CURDATE() AND
     ->fetchAll(PDO::FETCH_ASSOC);
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Agenda</h1>
+<h1><?php echo $t['agenda']; ?></h1>
 <section class="cards">
     <?php foreach ($list as $a): ?>
         <article>
             <h2><?php echo htmlspecialchars($a['name']); ?></h2>
             <p><?php echo date('d/m/Y H:i', strtotime($a['wanted_at'])); ?></p>
-            <p><?php echo htmlspecialchars($a['phone'] . ' (' . $a['status'] . ')'); ?></p>
+            <p><span dir="ltr"><?php echo htmlspecialchars($a['phone']); ?></span>
+               (<?php echo htmlspecialchars($t['status_' . $a['status']] ?? $a['status']); ?>)</p>
             <?php if ($a['status'] === 'pending'): ?>
                 <form method="post">
-                   <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                   <button name="action" value="confirmed">Confirm</button>
-                   <button name="action" value="declined">Decline</button>
+                    <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
+                    <button name="action" value="confirmed"><?php echo $t['confirm']; ?></button>
+                    <button name="action" value="declined"><?php echo $t['decline']; ?></button>
                 </form>
             <?php endif; ?>
         </article>

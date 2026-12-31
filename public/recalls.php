@@ -7,25 +7,25 @@ require __DIR__ . '/../includes/db.php';
 $patients = $pdo->query(
     'SELECT * FROM patients
      WHERE last_checkup < CURDATE() - INTERVAL 6 MONTH
-  AND (next_visit IS NULL OR next_visit < CURDATE())
+       AND (next_visit IS NULL OR next_visit < CURDATE())
      ORDER BY last_checkup'
 )->fetchAll(PDO::FETCH_ASSOC);
 
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Recalls</h1>
-<p><?php echo count($patients); ?> to call back</p>
+<h1><?php echo $t['recalls']; ?></h1>
+<p><?php echo $t['to_call']; ?>: <?php echo count($patients); ?></p>
 
 <section class="cards">
     <?php foreach ($patients as $p): ?>
         <article>
             <h2><?php echo htmlspecialchars($p['name']); ?></h2>
-            <p>Phone:
-                <a href="tel:<?php echo htmlspecialchars(str_replace(' ', '', $p['phone'])); ?>">
+            <p><?php echo $t['phone']; ?>:
+                <a dir="ltr" href="tel:<?php echo htmlspecialchars(str_replace(' ', '', $p['phone'])); ?>">
                     <?php echo htmlspecialchars($p['phone']); ?>
                 </a>
             </p>
-            <p>Last check-up: <?php echo date('d/m/Y', strtotime($p['last_checkup'])); ?></p>
+            <p><?php echo $t['last_checkup']; ?>: <?php echo date('d/m/Y', strtotime($p['last_checkup'])); ?></p>
         </article>
     <?php endforeach; ?>
 </section>

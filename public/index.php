@@ -2,16 +2,11 @@
 require __DIR__ . '/../includes/config.php';
 
 $hour = date('H');
-$greeting = $hour < 12 ? 'Good morning' : ($hour < 18 ? 'Good afternoon' : 'Good evening');
+$greeting = $t[$hour < 12 ? 'morning' : ($hour < 18 ? 'afternoon' : 'evening')];
 
-// Upper teeth shown in the hero, from left to right
 $smile = ['premolar', 'premolar', 'canine', 'incisor', 'incisor',
           'incisor', 'incisor', 'canine', 'premolar', 'premolar'];
-
-// Example hours. date('w'): 0 = Sunday ... 6 = Saturday
-$week = [6 => 'Saturday', 0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday',
-         3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday'];
-$today = (int) date('w');
+$today = (int) date('w');   // 0 = Sunday ... 6 = Saturday
 
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -22,48 +17,57 @@ require __DIR__ . '/../includes/header.php';
     <section class="stage">
         <div>
             <p><?php echo $greeting; ?></p>
-            <h1>Your smile has a story. Let’s keep it a happy one.</h1>
-            <a class="book" href="appointment.php">Request an appointment</a>
+            <h1><?php echo $t['headline']; ?></h1>
+            <a class="book" href="appointment.php"><?php echo $t['book_title']; ?></a>
         </div>
-
         <div class="smile">
             <?php foreach ($smile as $i => $type):
-                // Place each tooth on a half circle (basic trigonometry)
                 $angle = deg2rad(10 + $i * 160 / (count($smile) - 1));
                 $x = round(50 - 43 * cos($angle), 2);
                 $y = round(82 - 68 * sin($angle), 2);
             ?>
-                <button type="button" class="key <?php echo $type; ?>" data-type="<?php echo $type; ?>"
-                        aria-label="About the <?php echo $type; ?>"
+                <button type="button" class="key <?php echo $type; ?>"
+                        data-tip="<?php echo htmlspecialchars($t[$type]); ?>"
+                        aria-label="<?php echo htmlspecialchars($t[$type]); ?>"
                         style="left: <?php echo $x; ?>%; top: <?php echo $y; ?>%;"></button>
             <?php endforeach; ?>
-            <p id="tip" aria-live="polite">Tap a tooth</p>
+            <p id="tip" aria-live="polite"><?php echo $t['tap']; ?></p>
         </div>
     </section>
 
     <section class="care">
-        <h2>What we do</h2>
+        <h2><?php echo $t['what']; ?></h2>
         <dl>
-            <dt>Check-ups</dt><dd>We look for problems while they’re still small.</dd>
-            <dt>Cleaning</dt><dd>Scaling and polishing for healthy gums.</dd>
-            <dt>Fillings</dt><dd>Cavities treated, your natural tooth kept.</dd>
+            <?php foreach (['checkup', 'cleaning', 'filling'] as $s): ?>
+                <dt><?php echo $t[$s]; ?></dt><dd><?php echo $t[$s . '_text']; ?></dd>
+            <?php endforeach; ?>
         </dl>
     </section>
 
     <section class="visit">
-        <h2>Come see us</h2>
+        <h2><?php echo $t['visit']; ?></h2>
         <ul>
-            <?php foreach ($week as $n => $day):
-                $hours = $n === 5 ? 'Closed' : ($n === 4 ? '08:30 to 12:00' : '08:30 to 17:00');
+            <?php foreach ([6, 0, 1, 2, 3, 4, 5] as $n):
+                $hours = $n === 5 ? $t['closed'] : ($n === 4 ? '08:30 - 12:00' : '08:30 - 17:00');
             ?>
                 <li<?php if ($n === $today) echo ' class="now"'; ?>>
-                    <span><?php echo $day; ?></span><span><?php echo $hours; ?></span>
+                    <span><?php echo $t['days'][$n]; ?></span><bdi><?php echo $hours; ?></bdi>
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p>Phone: 0666600397<br>Address: bordj el bahri-near EMP</p>
+        <p><?php echo $t['phone']; ?>: <bdi dir="ltr">0550 00 00 00</bdi><br><?php echo $t['address']; ?></p>
     </section>
 </div>
 
-<script src="home.js"></script>
+<script>
+document.querySelectorAll('.smile .key').forEach(function (key) {
+    key.addEventListener('click', function () {
+        document.querySelectorAll('.smile .key').forEach(function (k) {
+            k.classList.remove('on');
+        });
+        key.classList.add('on');
+        document.getElementById('tip').textContent = key.dataset.tip;
+    });
+});
+</script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

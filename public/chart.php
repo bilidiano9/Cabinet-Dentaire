@@ -4,16 +4,27 @@ require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/db.php';
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = $pdo->prepare('SELECT name FROM patients WHERE id = ?');
+$stmt = $pdo->prepare('SELECT name, birth_date FROM patients WHERE id = ?');
 $stmt->execute([$id]);
-$name = $stmt->fetchColumn();
-if ($name === false) { exit('Patient not found.'); }
+$patient = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$patient) { exit('Patient not found.'); }
+$name = $patient['name'];
 
-// Adult teeth, standard (FDI) numbering, as seen facing the patient
-$rows = [
-    [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],
-    [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38],
-];
+$age = $patient['birth_date'] ? (new DateTime($patient['birth_date']))->diff(new DateTime())->y : null;
+$type = ($age !== null && $age < 12) ? 'child' : 'adult';
+
+if ($type === 'child') {
+    $rows = [
+        [55,54,53,52,51,61,62,63,64,65],
+        [85,84,83,82,81,71,72,73,74,75],
+    ];
+} else {
+    $type = 'adult';
+    $rows = [
+        [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],
+        [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38],
+    ];
+}
 $statuses = ['healthy', 'cavity', 'filled', 'missing'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

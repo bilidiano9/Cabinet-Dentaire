@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?php echo $lang; ?>" dir="<?php echo $lang === 'ar' ? 'rtl' : 'ltr'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,26 +8,28 @@
 </head>
 <body>
     <header>
-        <!-- TODO 5: print $clinicName inside <strong>,
-             escaped with htmlspecialchars -->
-             <strong><?php echo htmlspecialchars($clinicName); ?></strong>
+        <strong><?php echo htmlspecialchars($clinicName); ?></strong>
         <nav>
-            <?php if (!empty($_SESSION['user_id'])): ?>
-    <a href="logout.php">Log out</a>
-<?php else: ?>
-    <a href="login.php">Staff login</a>
-<?php endif; ?>
-            <a href="index.php">Home</a>
-            <a href="appointments.php">Agenda</a>
-            <a href="appointment.php">Book</a>
-            <a href="patients.php">Patients</a>
-            <a href="recalls.php">Recalls</a>
+            <a href="index.php"><?php echo $t['home']; ?></a>
+            <a href="appointments.php"><?php echo $t['agenda']; ?></a>
+            <a href="patients.php"><?php echo $t['patients']; ?></a>
+            <a href="recalls.php"><?php echo $t['recalls']; ?></a>
+            <a href="appointment.php"><?php echo $t['book']; ?></a>
 
             <?php if (($_SESSION['role'] ?? '') === 'staff'): ?>
-    <a href="orders.php">Orders</a>
-<?php endif; ?>
+                <a href="orders.php"><?php echo $t['orders']; ?></a>
+            <?php endif; ?>
+
+            <?php if (!empty($_SESSION['user_id'])): ?>
+                <a href="logout.php"><?php echo $t['logout']; ?></a>
+            <?php else: ?>
+                <a href="login.php"><?php echo $t['login']; ?></a>
+            <?php endif; ?>
+
+            <?php foreach (['en' => 'EN', 'fr' => 'FR', 'ar' => 'ع'] as $code => $label): ?>
+                <a href="?<?php echo htmlspecialchars(http_build_query(array_merge($_GET, ['lang' => $code]))); ?>"><?php echo $label; ?></a>
+            <?php endforeach; ?>
         </nav>
     </header>
 
     <main>
- 
