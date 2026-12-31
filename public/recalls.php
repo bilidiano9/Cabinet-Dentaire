@@ -6,7 +6,7 @@ require __DIR__ . '/../includes/db.php';
 // Patients whose last check-up is more than six months old, oldest first
 $patients = $pdo->query(
     'SELECT * FROM patients
-     WHERE WHERE last_checkup < CURDATE() - INTERVAL 6 MONTH
+     WHERE last_checkup < CURDATE() - INTERVAL 6 MONTH
   AND (next_visit IS NULL OR next_visit < CURDATE())
      ORDER BY last_checkup'
 )->fetchAll(PDO::FETCH_ASSOC);

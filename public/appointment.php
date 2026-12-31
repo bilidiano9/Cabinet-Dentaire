@@ -21,9 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $pdo->prepare("UPDATE patients SET next_visit = DATE(?), treatment_done = 0
-               WHERE name = ? AND REPLACE(phone, ' ', '') = ?")
-    ->execute([$a['wanted_at'], $a['name'], $a['phone']]);
+    
     
 }
 require __DIR__ . '/../includes/header.php';
