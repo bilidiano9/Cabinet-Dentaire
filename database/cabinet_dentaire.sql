@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 31, 2026 at 05:09 PM
+-- Generation Time: Dec 31, 2026 at 10:45 PM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.6.1
 
@@ -118,6 +118,9 @@ INSERT INTO `teeth` (`patient_id`, `tooth`, `status`) VALUES
 (19, 52, 'healthy'),
 (19, 62, 'healthy'),
 (19, 65, 'healthy'),
+(19, 73, 'healthy'),
+(19, 74, 'healthy'),
+(19, 75, 'healthy'),
 (19, 81, 'healthy'),
 (22, 14, 'cavity'),
 (22, 15, 'healthy'),
