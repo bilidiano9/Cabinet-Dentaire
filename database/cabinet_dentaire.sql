@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 31, 2026 at 10:45 PM
+-- Generation Time: Jan 01, 2027 at 12:22 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.6.1
 
@@ -48,7 +48,9 @@ INSERT INTO `appointments` (`id`, `name`, `phone`, `wanted_at`, `status`, `birth
 (5, 'aouchar naim', '0666600399', '2027-01-21 18:22:00', 'declined', NULL),
 (6, 'aouchar adem', '0556699635', '2027-01-13 16:19:00', 'confirmed', '2024-02-10'),
 (7, 'aouchar billel', '0766600397', '2027-01-15 16:21:00', 'confirmed', '1996-01-06'),
-(8, 'brahim rabah abdelmalek', '0500000003', '2027-01-16 17:40:00', 'confirmed', '2012-08-21');
+(8, 'brahim rabah abdelmalek', '0500000003', '2027-01-16 17:40:00', 'confirmed', '2012-08-21'),
+(9, 'tahri abdelhadi', '0545544554', '2027-01-10 12:30:00', 'confirmed', '2005-11-11'),
+(10, 'benderkouch hamza', '0666600391', '2026-12-31 23:40:00', 'confirmed', '2006-02-14');
 
 -- --------------------------------------------------------
 
@@ -96,7 +98,11 @@ INSERT INTO `patients` (`id`, `name`, `phone`, `last_checkup`, `next_visit`, `tr
 (19, 'kassab mehdi skander', '0500000002', '2026-12-12', '2027-01-08', 0, '2020-12-05'),
 (20, 'brahim rabah abdelmalek', '0500000003', NULL, NULL, 0, '2012-08-21'),
 (21, 'aouchar mustapha', '0500000004', '2026-02-18', NULL, 0, '1993-08-19'),
-(22, 'aouchar ahmed', '0500000004', '2026-12-05', NULL, 0, '1957-01-29');
+(22, 'aouchar ahmed', '0500000004', '2026-12-05', NULL, 0, '1957-01-29'),
+(23, 'aouchar ihab abdelaziz', '0666600397', '2026-06-24', NULL, 0, '2005-12-20'),
+(24, 'zaidi s', '0780272196', '2026-01-14', NULL, 0, '2006-03-09'),
+(25, 'tahri abdelhadi', '0545544554', NULL, NULL, 0, '2005-11-11'),
+(26, 'benderkouch hamza', '0666600391', NULL, NULL, 0, '2006-02-14');
 
 -- --------------------------------------------------------
 
@@ -115,6 +121,14 @@ CREATE TABLE `teeth` (
 --
 
 INSERT INTO `teeth` (`patient_id`, `tooth`, `status`) VALUES
+(18, 11, 'missing'),
+(18, 13, 'cavity'),
+(18, 17, 'extracted'),
+(18, 22, 'cavity'),
+(18, 24, 'missing'),
+(18, 41, 'filled'),
+(18, 45, 'extracted'),
+(18, 48, 'missing'),
 (19, 52, 'healthy'),
 (19, 62, 'healthy'),
 (19, 65, 'healthy'),
@@ -146,7 +160,8 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `username`, `password_hash`, `role`) VALUES
 (1, 'staff', '$2y$12$/VD7ydjOGdoh4EjRd8zm/eVVFqzO1p6UGfrnq3Dhu/D14L75XTKv2', 'staff'),
-(2, 'supplier', '$2y$12$jj/A8pC.iCEG9ZvjOrd90eTxy.9g2sbUkbb4F5RYSsvDVw5dB2spC', 'supplier');
+(2, 'supplier', '$2y$12$jj/A8pC.iCEG9ZvjOrd90eTxy.9g2sbUkbb4F5RYSsvDVw5dB2spC', 'supplier'),
+(3, 'bilidiano9', '$2y$12$uydPbna0UxZIwVqHshfNJecqHarzLisfRkej2bay8IFHV0IYz0pHK', 'staff');
 
 --
 -- Indexes for dumped tables
@@ -192,7 +207,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `appointments`
 --
 ALTER TABLE `appointments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `orders`
@@ -204,13 +219,13 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
