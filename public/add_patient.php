@@ -40,10 +40,12 @@ require __DIR__ . '/../includes/header.php';
 <p><?php echo htmlspecialchars($error); ?></p>
 
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><label><?php echo $t['name']; ?> <input name="name" maxlength="100" required value="<?php echo htmlspecialchars($name); ?>"></label></p>
     <p><label><?php echo $t['phone']; ?> <input type="tel" name="phone" dir="ltr" maxlength="20" pattern="0[0-9 ]{8,13}" title="<?php echo $t['phone_example']; ?>" required value="<?php echo htmlspecialchars($phone); ?>"></label></p>
     <p><label><?php echo $t['last_checkup']; ?> <input type="date" name="last_checkup" value="<?php echo htmlspecialchars($last); ?>"></label></p>
     <p><label><?php echo $t['birth']; ?> <input type="date" name="birth_date" max="<?php echo date('Y-m-d'); ?>" required value="<?php echo htmlspecialchars($birth); ?>"></label></p>
     <button type="submit"><?php echo $t['save_patient']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

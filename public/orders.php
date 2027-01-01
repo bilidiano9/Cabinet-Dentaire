@@ -23,6 +23,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <h1><?php echo $t['supply_orders']; ?></h1>
 <form method="post">
+    <?php echo csrf_field(); ?>
     <input name="item" placeholder="<?php echo $t['item']; ?>" aria-label="<?php echo $t['item']; ?>" maxlength="100" required>
     <input type="number" name="quantity" min="1" value="1" aria-label="<?php echo $t['quantity']; ?>" required>
         <select name="supplier_id" aria-label="<?php echo $t['role_supplier']; ?>" required>
@@ -32,6 +33,7 @@ require __DIR__ . '/../includes/header.php';
     </select>
     <button type="submit"><?php echo $t['order_btn']; ?></button>
 </form>
+
 <?php foreach ($orders as $o): ?>
         <p><?php echo htmlspecialchars($o['supplier'] . ': ' . $o['item'] . ' x ' . $o['quantity'] . ' (' . ($t['status_' . $o['status']] ?? $o['status']) . ')'); ?></p>
 <?php endforeach; ?>

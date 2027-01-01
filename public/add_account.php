@@ -40,6 +40,7 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><label><?php echo $t['username']; ?> <input name="username" maxlength="30" required value="<?php echo htmlspecialchars($username); ?>"></label></p>
     <p><label><?php echo $t['password']; ?> <input type="password" name="password" minlength="8" required></label></p>
     <p><label><?php echo $t['confirm_password']; ?> <input type="password" name="confirm" minlength="8" required></label></p>
@@ -51,4 +52,5 @@ require __DIR__ . '/../includes/header.php';
     </label></p>
     <button type="submit"><?php echo $t['add_account']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

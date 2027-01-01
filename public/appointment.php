@@ -62,6 +62,8 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
+    <?php echo csrf_field(); ?>
+    
     <p><label><?php echo $t['name']; ?> <input name="name" maxlength="100" required></label></p>
     <p><label><?php echo $t['phone']; ?> <input type="tel" name="phone" dir="ltr" required></label></p>
     <p><label><?php echo $t['datetime']; ?>
@@ -79,4 +81,5 @@ require __DIR__ . '/../includes/header.php';
     <p><label><?php echo $t['birth']; ?> <input type="date" name="birth_date" max="<?php echo date('Y-m-d'); ?>" required></label></p>
     <button type="submit"><?php echo $t['send']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

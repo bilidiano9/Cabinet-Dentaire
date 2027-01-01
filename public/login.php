@@ -24,8 +24,10 @@ require __DIR__ . '/../includes/header.php';
 <h1><?php echo $t['login_title']; ?></h1>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><label><?php echo $t['username']; ?> <input name="username" required></label></p>
     <p><label><?php echo $t['password']; ?> <input type="password" name="password" required></label></p>
     <button type="submit"><?php echo $t['login_title']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -20,10 +20,12 @@ require __DIR__ . '/../includes/header.php';
 <h1>My orders</h1>
 <?php foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $o): ?>
     <form method="post">
+        <?php echo csrf_field(); ?>
         <p><?php echo htmlspecialchars($o['item'] . ' x ' . $o['quantity'] . ' (' . $o['status'] . ')'); ?>
         <?php if ($o['status'] === 'pending'): ?>
             <button name="id" value="<?php echo (int) $o['id']; ?>">Mark delivered</button>
         <?php endif; ?></p>
     </form>
+    
 <?php endforeach; ?>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

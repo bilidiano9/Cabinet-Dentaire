@@ -34,6 +34,7 @@ require __DIR__ . '/../includes/header.php';
 <h1><?php echo $t['edit_followup']; ?>: <?php echo htmlspecialchars($p['name']); ?></h1>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><label><?php echo $t['last_checkup']; ?>
         <input type="date" name="last_checkup" max="<?php echo date('Y-m-d'); ?>" value="<?php echo htmlspecialchars($p['last_checkup'] ?? ''); ?>">
     </label></p>
@@ -46,4 +47,5 @@ require __DIR__ . '/../includes/header.php';
     </label></p>
     <button type="submit"><?php echo $t['save']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

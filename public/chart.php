@@ -58,6 +58,7 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><?php echo $t['selected_tooth']; ?>: <strong id="selected"><?php echo $t['click_tooth']; ?></strong></p>
     <input type="hidden" name="tooth" id="tooth">
     <select name="status">
@@ -67,4 +68,5 @@ require __DIR__ . '/../includes/header.php';
     </select>
     <button type="submit"><?php echo $t['save']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

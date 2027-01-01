@@ -42,6 +42,7 @@ require __DIR__ . '/../includes/header.php';
                (<?php echo htmlspecialchars($t['status_' . $a['status']] ?? $a['status']); ?>)</p>
             <?php if ($a['status'] === 'pending'): ?>
                 <form method="post">
+                    <?php echo csrf_field(); ?>
                     <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
                     <button name="action" value="confirmed"><?php echo $t['confirm']; ?></button>
                     <button name="action" value="declined"><?php echo $t['decline']; ?></button>
@@ -50,4 +51,5 @@ require __DIR__ . '/../includes/header.php';
         </article>
     <?php endforeach; ?>
 </section>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>

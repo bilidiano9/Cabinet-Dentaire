@@ -41,9 +41,11 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 <p><?php echo htmlspecialchars($error); ?></p>
 <form method="post">
+    <?php echo csrf_field(); ?>
     <p><label><?php echo $t['current_password']; ?> <input type="password" name="current" required></label></p>
     <p><label><?php echo $t['new_password']; ?> <input type="password" name="new" minlength="8" required></label></p>
     <p><label><?php echo $t['confirm_password']; ?> <input type="password" name="confirm" minlength="8" required></label></p>
     <button type="submit"><?php echo $t['change_password']; ?></button>
 </form>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>
