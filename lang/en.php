@@ -52,5 +52,7 @@ return [
     'new_password' => 'New password', 'password_changed' => 'Password changed.',
     'err_current' => 'The current password is wrong.',
 
-        'role' => 'Role', 'role_staff' => 'Staff', 'role_supplier' => 'Supplier',            
+        'role' => 'Role', 'role_staff' => 'Staff', 'role_supplier' => 'Supplier',       
+        
+            'choose_time' => 'Choose a free time', 'err_slot' => 'Please choose an available time.',       
 ];

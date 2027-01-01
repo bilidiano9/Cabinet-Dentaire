@@ -53,4 +53,5 @@ return [
     'err_current' => 'Le mot de passe actuel est incorrect.',
 
         'role' => 'Rôle', 'role_staff' => 'Personnel', 'role_supplier' => 'Fournisseur',     
+            'choose_time' => 'Choisissez un créneau libre', 'err_slot' => 'Veuillez choisir un créneau disponible.',  
 ];
